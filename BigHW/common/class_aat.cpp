@@ -18,9 +18,9 @@ using namespace std;
 
 /***************************************************************************
   函数名称：AAT_is_option
-  功    能：判断一个命令行参数是不是 "--" 开头的有效可变参数名称
-  输入参数：str：待判断的字符串
-  返 回 值：true - 是可变参数；false - 不是（固定参数、"-x"、"--"、空串等）
+  功    能：判断一个命令行参数是不是--*预选项
+  输入参数：
+  返 回 值：
   说    明：
  ***************************************************************************/
 static bool AAT_is_option(const char* const str)
@@ -36,9 +36,9 @@ static bool AAT_is_option(const char* const str)
 
 /***************************************************************************
   函数名称：AAT_str_to_int
-  功    能：把字符串解析成 int，用于 int 型附加参数
-  输入参数：str：待解析的字符串（可带一个 '+' / '-' 号，其余必须全是数字）
-  返 回 值：0 - 成功，value 带回结果；-1 - 不是合法的整数写法
+  功    能：把字符串解析成 int
+  输入参数：
+  返 回 值：
   说    明：
  ***************************************************************************/
 static int AAT_str_to_int(const char* const str, int& value)
@@ -83,9 +83,9 @@ static int AAT_str_to_int(const char* const str, int& value)
 
 /***************************************************************************
   函数名称：AAT_str_to_double
-  功    能：把字符串解析成 double，用于 double 型附加参数
-  输入参数：str：待解析的字符串（可带一个 '+' / '-' 号，最多一个小数点，其余全是数字）
-  返 回 值：0 - 成功，value 带回结果；-1 - 不是合法的浮点数写法
+  功    能：把字符串解析成 double
+  输入参数：
+  返 回 值：
   说    明：
  ***************************************************************************/
 static int AAT_str_to_double(const char* const str, double& value)
@@ -121,9 +121,9 @@ static int AAT_str_to_double(const char* const str, double& value)
 
 /***************************************************************************
   函数名称：AAT_str_to_ipaddr
-  功    能：把 "127.0.0.1" 形式的字符串解析成 u_int32 型的 0x7f000001
-  输入参数：str：待解析的字符串
-  返 回 值：true - 成功，value 带回结果；false - 不是合法的点分十进制 IP 地址
+  功    能：把 *.*.*.*地址转为0x12345678
+  输入参数：
+  返 回 值：
   说    明：
  ***************************************************************************/
 static bool AAT_str_to_ipaddr(const char* const str, u_int& value)
@@ -159,9 +159,9 @@ static bool AAT_str_to_ipaddr(const char* const str, u_int& value)
 
 /***************************************************************************
   函数名称：AAT_ipaddr_to_string
-  功    能：把 u_int32 型的 IP 地址还原成 "127.0.0.1" 形式
-  输入参数：ipaddr：IP地址的 u_int32 形式
-  返 回 值：点分十进制字符串
+  功    能：把 0x12345678转为*.*.*.*
+  输入参数：
+  返 回 值：
   说    明：
  ***************************************************************************/
 static string AAT_ipaddr_to_string(const u_int ipaddr)
@@ -202,9 +202,9 @@ static string AAT_double_to_string(const double value)
 
 /***************************************************************************
   函数名称：AAT_general_to_string
-  功    能：double 转字符串（默认 6 位有效数字，即 %g 的效果）
-  输入参数：value：待转换的浮点数
-  返 回 值："1.23"、"99.9" 这种形式
+  功    能：double 转字符串
+  输入参数：
+  返 回 值：
   说    明：
  ***************************************************************************/
 static string AAT_general_to_string(const double value)
@@ -230,12 +230,11 @@ struct AAT_set_traits<double> {
 
 /***************************************************************************
   函数名称：AAT_set_count
-  功    能：统计以 end_element 结尾的集合元素个数
-  输入参数：set        ：集合首地址，以 end_element 结尾
-			end_element：集合结束标志（int 用 INVALID_INT_VALUE_OF_SET，
-			             double 用 INVALID_DOUBLE_VALUE_OF_SET，string 用空串）
-  返 回 值：元素个数（set 为 NULL 时返回 0）
-  说    明：
+  功    能：统计集合元素个数
+  输入参数：
+			
+  返 回 值：
+  说    明：end_element用于适应不同类型
  ***************************************************************************/
 template <typename T>
 static int AAT_set_count(const T* const set, const T& end_element)
@@ -273,9 +272,9 @@ static bool AAT_in_set(const T* const set, const T& end_element, const T& value)
 
 /***************************************************************************
   函数名称：AAT_int_set_to_string
-  功    能：把 int 型集合拼成 "11/22/33" 形式
-  输入参数：set：集合首地址
-  返 回 值：拼接后的字符串
+  功    能：intset{1,2,3} -> "1/2/3"
+  输入参数：
+  返 回 值：
   说    明：
  ***************************************************************************/
 static string AAT_int_set_to_string(const int* const set)
@@ -293,9 +292,9 @@ static string AAT_int_set_to_string(const int* const set)
 
 /***************************************************************************
   函数名称：AAT_double_set_to_string
-  功    能：把 double 型集合拼成 "1.100000/2.200000" 形式
-  输入参数：set：集合首地址
-  返 回 值：拼接后的字符串
+  功    能：同int
+  输入参数：
+  返 回 值：
   说    明：
  ***************************************************************************/
 static string AAT_double_set_to_string(const double* const set)
@@ -313,9 +312,9 @@ static string AAT_double_set_to_string(const double* const set)
 
 /***************************************************************************
   函数名称：AAT_double_set_to_general_string
-  功    能：把 double 型集合拼成 "1.1/2.2/3.3" 形式（%g 风格）
-  输入参数：set：集合首地址
-  返 回 值：拼接后的字符串
+  功    能：同上，%g风格
+  输入参数：
+  返 回 值：
   说    明：
  ***************************************************************************/
 static string AAT_double_set_to_general_string(const double* const set)
@@ -333,9 +332,9 @@ static string AAT_double_set_to_general_string(const double* const set)
 
 /***************************************************************************
   函数名称：AAT_string_set_to_string
-  功    能：把 string 型集合拼成 "md5/sha1/..." 形式
-  输入参数：set：集合首地址
-  返 回 值：拼接后的字符串
+  功    能：同上
+  输入参数：
+  返 回 值：
   说    明：
  ***************************************************************************/
 static string AAT_string_set_to_string(const string* const set)
@@ -354,9 +353,9 @@ static string AAT_string_set_to_string(const string* const set)
 /***************************************************************************
   函数名称：args_analyse_tools::args_analyse_tools
   功    能：把所有成员初始化为空值
-  输入参数：无
-  返 回 值：无
-  说    明：null
+  输入参数：
+  返 回 值：
+  说    明：
  ***************************************************************************/
 args_analyse_tools::args_analyse_tools()
 {
@@ -637,9 +636,9 @@ const string args_analyse_tools::get_str_ipaddr() const
 
 /***************************************************************************
   函数名称：args_analyse_tools::AAT_get_type
-  功    能：返回本参数类型对应的名称，用于打印参数表
-  输入参数：无
-  返 回 值：类型名称字符串
+  功    能：返回本参数类型对应的名称
+  输入参数：
+  返 回 值：
   说    明：
  ***************************************************************************/
 const char* args_analyse_tools::AAT_get_type() const
@@ -680,9 +679,9 @@ const char* args_analyse_tools::AAT_get_type() const
 
 /***************************************************************************
   函数名称：args_analyse_tools::AAT_has_default
-  功    能：判断本参数是否有缺省值（决定报错信息里要不要打印"缺省:..."）
-  输入参数：无
-  返 回 值：1 - 有缺省值；0 - 没有
+  功    能：判断本参数是否有缺省值
+  输入参数：
+  返 回 值：
   说    明：
  ***************************************************************************/
 const int args_analyse_tools::AAT_has_default() const
@@ -704,10 +703,10 @@ const int args_analyse_tools::AAT_has_default() const
 
 /***************************************************************************
   函数名称：args_analyse_tools::AAT_get_val
-  功    能：返回本参数当前值的显示文本，用于打印参数表的"值"列
-  输入参数：无
-  返 回 值：参数出现时为实际值，未出现时为 "/"
-  说    明：
+  功    能：返回本参数当前值的显示文本
+  输入参数：
+  返 回 值：
+  说    明：无值为"/"
  ***************************************************************************/
 const string args_analyse_tools::AAT_get_val() const
 {
@@ -737,10 +736,10 @@ const string args_analyse_tools::AAT_get_val() const
 
 /***************************************************************************
   函数名称：args_analyse_tools::AAT_get_default
-  功    能：返回缺省值的显示文本，用于打印参数表的"缺省"列
-  输入参数：无
-  返 回 值：有缺省值时返回缺省值，否则返回 "/"
-  说    明：
+  功    能：返回缺省值的显示文本
+  输入参数：
+  返 回 值：
+  说    明：无值为"/"
  ***************************************************************************/
 const string args_analyse_tools::AAT_get_default() const
 {
@@ -768,9 +767,9 @@ const string args_analyse_tools::AAT_get_default() const
 
 /***************************************************************************
   函数名称：args_analyse_tools::AAT_get_range
-  功    能：返回取值范围/可选集合的显示文本，用于打印参数表的最后一列
-  输入参数：无
-  返 回 值：范围 "[a..b]"、集合 "a/b/c"，没有限制时返回 "/"
+  功    能：返回取值范围/可选集合的显示文本
+  输入参数：
+  返 回 值：
   说    明：
  ***************************************************************************/
 const string args_analyse_tools::AAT_get_range() const
@@ -798,9 +797,9 @@ const string args_analyse_tools::AAT_get_range() const
 
 /***************************************************************************
   函数名称：args_analyse_tools::AAT_get_info
-  功    能：生成报错信息里 "(类型:..., ... 缺省:...)" 这一段
-  输入参数：无
-  返 回 值：形如 "(类型:int, 范围[0..65535] 缺省:12345)" 的字符串
+  功    能：报错信息
+  输入参数：
+  返 回 值： "(类型:int, 范围[0..65535] 缺省:12345)" 
   说    明：
  ***************************************************************************/
 const string args_analyse_tools::AAT_get_info() const
@@ -994,8 +993,8 @@ int args_analyse_tools::AAT_switch_value(const char* const str)
 /***************************************************************************
   函数名称：args_analyse_tools::AAT_print
   功    能：按给定列宽打印本参数的一行
-  输入参数：width_name    ：参数名列宽
-  返 回 值：0
+  输入参数：
+  返 回 值：
   说    明：
  ***************************************************************************/
 int args_analyse_tools::AAT_print(const int width_name, const int width_type, const int width_default,
@@ -1013,9 +1012,9 @@ int args_analyse_tools::AAT_print(const int width_name, const int width_type, co
 /***************************************************************************
   函数名称：args_analyse_process
   功    能：按参数表解析命令行，返回固定参数的起始下标
-  输入参数：argc：参数个数；argv：参数表；args：参数表定义；follow_up_args：是否还有固定参数
-  返 回 值：>=0 - 固定参数的起始下标；-1 - 解析失败
-  说    明：友元函数
+  输入参数：
+  返 回 值：
+  说    明：
  ***************************************************************************/
 int args_analyse_process(const int argc, const char* const* const argv, args_analyse_tools* const args, const int follow_up_args)
 {
@@ -1070,10 +1069,10 @@ int args_analyse_process(const int argc, const char* const* const argv, args_ana
 
 /***************************************************************************
   函数名称：args_analyse_print
-  功    能：按动态列宽打印所有参数的分析结果
-  输入参数：args：参数表定义
-  返 回 值：0 - 成功；-1 - 参数表为空
-  说    明：友元函数
+  功    能：打印所有参数的分析结果
+  输入参数：
+  返 回 值：
+  说    明：
  ***************************************************************************/
 int args_analyse_print(const args_analyse_tools* const args)
 {

@@ -17,6 +17,7 @@ BigHW/                  VS2026 解决方案（提交内容）
     test-cct/           cmd_console_tools 测试
     my_ping/            hw1：ping 参数分析
     test_args_analyse_tools/  hw1：class_aat 测试
+    12-b10-bmp/         hw2：bmp 图像读取与图形显示
     common/             公共源文件
     include/            公共头文件
 Version-info/           每次作业老师下发的题目 PDF
@@ -35,6 +36,7 @@ README.md
 | `common` / `include` | 公共源文件/头文件，仅查看，不单独生成 |
 | `my_ping` | 综合题 1：ping 命令参数分析（hw1） |
 | `test_args_analyse_tools` | `class_aat` 工具集测试（hw1） |
+| `12-b10-bmp` | 综合题 2：bmp 图像格式读取与图形显示（hw2，README 只要求 x86 编译通过） |
 
 ## 构建
 
@@ -54,6 +56,7 @@ msbuild BigHW\BigHW.slnx /t:my_ping /p:Configuration=Debug /p:Platform=x64
 |---|---|---|
 | `hw0` | 汉诺塔、彩球游戏、cmd 工具集 | [hw0.pdf](Version-info/hw0.pdf) |
 | `hw1` | `class_aat` 工具集、my_ping、test_args_analyse_tools | [hw1.pdf](Version-info/hw1.pdf) |
+| `hw2` | `12-b10-bmp`：bmp 读取（1/4/8/24/32 位）+ 旋转/镜像/偏移显示 | [hw2.pdf](Version-info/hw2.pdf) |
 
 ## Version-info
 
@@ -63,6 +66,7 @@ msbuild BigHW\BigHW.slnx /t:my_ping /p:Configuration=Debug /p:Platform=x64
 - `hw0-color_linez.pdf` —— 前置作业彩球游戏
 - `hw0.pdf`
 - `hw1.pdf`
+- `hw2.pdf`
 - 后续作业按 `hwN.pdf` 追加
 
 该目录只用于存档题目，不参与编译。
