@@ -143,6 +143,7 @@
     <ClCompile Include="cmd_hdc_tools.cpp" />
     <ClCompile Include="common_menu.cpp" />
     <ClCompile Include="class_aat.cpp" />
+    <ClCompile Include="class_cft.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\include\cmd_console_tools.h" />

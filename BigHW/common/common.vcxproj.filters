@@ -27,6 +27,9 @@
     <ClCompile Include="class_aat.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="class_cft.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\include\cmd_console_tools.h">

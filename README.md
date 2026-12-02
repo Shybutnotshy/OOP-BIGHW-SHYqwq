@@ -18,6 +18,7 @@ BigHW/                  VS2026 解决方案（提交内容）
     my_ping/            hw1：ping 参数分析
     test_args_analyse_tools/  hw1：class_aat 测试
     12-b10-bmp/         hw2：bmp 图像读取与图形显示
+    test_readcfg/       hw3：读配置文件的工具集（class_cft + 测试主程序 + 配置样例）
     common/             公共源文件
     include/            公共头文件
 Version-info/           每次作业老师下发的题目 PDF
@@ -37,6 +38,7 @@ README.md
 | `my_ping` | 综合题 1：ping 命令参数分析（hw1） |
 | `test_args_analyse_tools` | `class_aat` 工具集测试（hw1） |
 | `12-b10-bmp` | 综合题 2：bmp 图像格式读取与图形显示（hw2，README 只要求 x86 编译通过） |
+| `test_readcfg` | 综合题 3：读配置文件的工具集（hw3，class_cft，要求 x64 Debug 通过） |
 
 ## 构建
 
@@ -57,6 +59,7 @@ msbuild BigHW\BigHW.slnx /t:my_ping /p:Configuration=Debug /p:Platform=x64
 | `hw0` | 汉诺塔、彩球游戏、cmd 工具集 | [hw0.pdf](Version-info/hw0.pdf) |
 | `hw1` | `class_aat` 工具集、my_ping、test_args_analyse_tools | [hw1.pdf](Version-info/hw1.pdf) |
 | `hw2` | `12-b10-bmp`：bmp 读取（1/4/8/24/32 位）+ 旋转/镜像/偏移显示 | [hw2.pdf](Version-info/hw2.pdf) |
+| `hw3` | `test_readcfg`：配置文件工具集（组/项解析、行长度限制、6 种数据类型取值） | [hw3.pdf](Version-info/hw3.pdf) |
 
 ## Version-info
 
@@ -75,5 +78,6 @@ msbuild BigHW\BigHW.slnx /t:my_ping /p:Configuration=Debug /p:Platform=x64
 
 - 源文件 `*.h` / `*.cpp` 使用 GBK（代码页 936）编码，换行为 CRLF。
 - 公共文件只保留一份：头文件在 `include/`，源文件在 `common/`。
-- 不使用全局变量、STL 容器、`scanf`/`printf`、`goto`；hw1 按 PDF 要求允许 `std::string`。
+- 不使用全局变量、STL 容器、`scanf`/`printf`、`goto`；hw1 按 PDF 要求允许 `std::string`，
+  hw3 起按 PDF 要求允许 `std::string` 与 `std::vector`（其它 STL 容器仍不允许）。
 - 提交前删除 `.vs`、`x64`、`Debug`、`Release` 等本地产物。

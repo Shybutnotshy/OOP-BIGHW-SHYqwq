@@ -27,7 +27,7 @@
     <ClInclude Include="class_aat.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="lib_aat_tools.h">
+    <ClInclude Include="class_cft.h">
       <Filter>头文件</Filter>
     </ClInclude>
   </ItemGroup>

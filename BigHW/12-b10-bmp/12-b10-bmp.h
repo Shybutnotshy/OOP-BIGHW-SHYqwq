@@ -17,7 +17,7 @@
 
 #define BMP_FILE_HEADER_BYTES   14
 #define BMP_INFO_HEADER_BYTES   40
-#define BMP_MAX_PALETTE_COLORS  256
+#define BMP_MAX_COLORS          256
 #define BMP_RGB_CHANNELS        3
 #define BMP_COLOR_ENTRY_BYTES   4
 
@@ -57,21 +57,22 @@ class bitmap {
   private:
     const bool is_debug;
     /* 自行添加你需要的数据成员及成员函数，不限制数量 */
-    int width;
-    int height;
-    int bit_count;
-    int palette_colors;
-    int row_bytes;
-    bool bottom_up;
-    bool is_valid;
-    unsigned char palette[BMP_MAX_PALETTE_COLORS][BMP_RGB_CHANNELS];
-    unsigned char *pixel_colors;
 
-    int bmp_get_row_bytes() const;
-    void bmp_release();
-    int bmp_load_file(const char *const filename);
-    void bmp_decode_row(const unsigned char *const row, const int image_row);
-    void bmp_print_debug_info(const char *const filename, const long file_size) const;
+    int width;                                                   // 宽度
+    int height;                                                  // 高度
+    int bit_cnt;                                                 // 位宽
+    int color_cnt;                                               // 颜色种数
+    int row_bytes;                                               // 行占字节数
+    bool bottom_up;                                              // 是否从上到下
+    bool is_valid;                                               // 文件是否符合格式
+    unsigned char color_mem[BMP_MAX_COLORS][BMP_RGB_CHANNELS];   // 调色板
+    unsigned char *grid;                                         // 解码后的图像
+
+    int BMP_calc_bytes() const;
+    void BMP_grid_clear();
+    int BMP_load_file(const char *const filename);
+    void BMP_decode_row(const unsigned char *const row, const int image_row);
+    void BMP_print_info(const char *const filename, const long file_size) const;
 
   public:
     /* 公有部分不允许添加任何内容 */

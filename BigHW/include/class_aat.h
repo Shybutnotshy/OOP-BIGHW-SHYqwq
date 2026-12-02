@@ -96,7 +96,9 @@ private:
 		 允许加入其它需要的定义（内部用）：class 总大小固定 240 字节，余下用 pad 补足
 	   ---------------------------------------------------------------- */
 
-	#if _ITERATOR_DEBUG_LEVEL != 0
+	#if defined(_M_X64)
+	char pad[44];				//x64 Debug/Release
+	#elif _ITERATOR_DEBUG_LEVEL != 0
 	char pad[68];				//x86 Debug
 	#else
 	char pad[76];				//x86 Release
